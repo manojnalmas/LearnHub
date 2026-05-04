@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - LearnHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">LearnHub</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="index.html#courses">Courses</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Registration Form -->
+    <form onsubmit="return validateForm()">
+        <h1>Create Your Account</h1>
+
+        <label for="username">Full Name</label><br>
+        <input type="text" id="username" name="username" required><br><br>
+
+        <label for="mobile">Mobile Number</label><br>
+        <input type="text" id="mobile" name="mobile" required><br><br>
+
+        <label for="email">Email Address</label><br>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="password">Create Password</label><br>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <label for="confirm_password">Confirm Password</label><br>
+        <input type="password" id="confirm_password" name="confirm_password" required><br><br>
+
+        <input type="submit" value="Register Now">
+    </form>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 LearnHub | Built for Students</p>
+    </footer>
+
+    <!-- Validation Script -->
+    <script>
+        function validateForm() {
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirm_password").value;
+            let mobile = document.getElementById("mobile").value;
+
+            if (mobile.length !== 10 || isNaN(mobile)) {
+                alert("Please enter a valid 10-digit mobile number");
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match");
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+
+</body>
+</html>
